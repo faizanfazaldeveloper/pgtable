@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>PgTable</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Connection manager -->
+  <section id="home" class="screen">
+    <aside class="home-list">
+      <div class="home-brand"><span class="logo">⛁</span> PgTable</div>
+      <div class="home-list-head">
+        <span>Connections</span>
+        <button id="btn-new-conn" class="btn small">＋ New</button>
+      </div>
+      <div id="conn-list"></div>
+    </aside>
+    <main class="home-form">
+      <form id="conn-form" autocomplete="off">
+        <h2 id="form-title">New PostgreSQL connection</h2>
+        <label>Name
+          <input name="connName" placeholder="Local dev" required>
+        </label>
+        <label>Connection string
+          <input name="connectionString" placeholder="postgresql://user:password@localhost:5432/mydb" required spellcheck="false">
+        </label>
+        <div class="row">
+          <label class="inline"><input type="checkbox" name="sslInsecure"> Use SSL, allow self-signed certificates</label>
+          <label class="inline">Color <input type="color" name="color" value="#4f8cff"></label>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="btn-delete-conn" class="btn danger hidden">Delete</button>
+          <span class="spacer"></span>
+          <button type="button" id="btn-test" class="btn">Test</button>
+          <button type="submit" class="btn">Save</button>
+          <button type="button" id="btn-save-connect" class="btn primary">Save &amp; Connect</button>
+        </div>
+        <div id="form-msg" class="form-msg"></div>
+        <p class="hint">Saved connection strings are encrypted with your system keyring.</p>
+      </form>
+    </main>
+  </section>
+
+  <!-- Workspace -->
+  <section id="workspace" class="screen hidden">
+    <aside class="sidebar">
+      <div class="side-head">
+        <span id="ws-dot" class="dot"></span>
+        <div class="side-title">
+          <div id="ws-name"></div>
+          <div id="ws-sub" class="muted"></div>
+        </div>
+        <button id="btn-disconnect" class="icon-btn" title="Disconnect">⏏</button>
+      </div>
+      <select id="schema-select"></select>
+      <input id="table-filter" placeholder="Search tables…" spellcheck="false">
+      <div id="table-list"></div>
+      <button id="btn-new-query" class="btn side-query">＋ New SQL query <kbd>Ctrl+T</kbd></button>
+    </aside>
+    <main class="main">
+      <nav id="tabbar"></nav>
+      <div id="content"></div>
+    </main>
+  </section>
+
+  <div id="ctx-menu" class="ctx hidden"></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

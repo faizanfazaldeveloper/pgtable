@@ -1,0 +1,77 @@
+{
+  "name": "pgtable",
+  "productName": "PgTable",
+  "version": "0.1.0",
+  "description": "A fast, minimal PostgreSQL client for Fedora",
+  "keywords": [
+    "postgresql",
+    "postgres",
+    "database",
+    "client",
+    "gui",
+    "electron",
+    "fedora",
+    "tableplus-alternative"
+  ],
+  "homepage": "https://github.com/faizanfazaldeveloper/pgtable",
+  "bugs": {
+    "url": "https://github.com/faizanfazaldeveloper/pgtable/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/faizanfazaldeveloper/pgtable.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "faizanfazaldeveloper",
+    "email": "pgtable@users.noreply.github.com"
+  },
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --devtools",
+    "dist:rpm": "electron-builder --linux rpm",
+    "dist:appimage": "electron-builder --linux AppImage"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0"
+  },
+  "overrides": {
+    "tar": "^8.1.9"
+  },
+  "build": {
+    "appId": "dev.pgtable.app",
+    "productName": "PgTable",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**",
+      "renderer/**",
+      "build/icon.png"
+    ],
+    "linux": {
+      "target": [
+        "rpm"
+      ],
+      "category": "Development",
+      "icon": "build/icon.png",
+      "executableName": "pgtable",
+      "synopsis": "PostgreSQL client",
+      "desktop": {
+        "entry": {
+          "StartupWMClass": "PgTable"
+        }
+      }
+    },
+    "rpm": {
+      "depends": [
+        "libXScrnSaver",
+        "libnotify"
+      ]
+    }
+  }
+}
